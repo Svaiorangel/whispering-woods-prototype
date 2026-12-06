@@ -82,7 +82,7 @@ export const WORLD_CONFIG = {
   radius: 34,
   playableRadius: 27.5,
   terrainSize: 80,
-  terrainSegments: 96,
+  terrainSegments: 64,
 } as const;
 
 export const PLAYER_CONFIG = {

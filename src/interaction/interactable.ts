@@ -265,10 +265,11 @@ function createLanternPost(spec: LanternSpec, baseY: number, phaseOffset: number
   const haloMat = new THREE.MeshBasicMaterial({
     color: '#6ca0e6',
     transparent: true,
-    opacity: 0.18,
+    opacity: 0.22,
     depthWrite: false,
+    blending: THREE.AdditiveBlending,
   });
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), haloMat);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 10), haloMat);
   lanternHead.add(halo);
 
   const pointLight = new THREE.PointLight('#6fa8ff', 1.4, 6.0, 1.7);
@@ -279,7 +280,7 @@ function createLanternPost(spec: LanternSpec, baseY: number, phaseOffset: number
   let glowBlend = 0;
 
   const unlitColor = new THREE.Color('#6ca0e6');
-  const litColor = new THREE.Color('#ffaa3b');
+  const litColor = new THREE.Color('#ff9d2e');
   const workColor = new THREE.Color();
 
   const item: WorldInteractable = {
@@ -330,12 +331,12 @@ function createLanternPost(spec: LanternSpec, baseY: number, phaseOffset: number
       pointLight.color.copy(workColor);
 
       const flicker = 1 + Math.sin(elapsed * 7.3 + phaseOffset) * 0.06 + Math.sin(elapsed * 13.1) * 0.035;
-      const focusBoost = isFocused && !lit ? 0.5 : 0;
-      coreMat.emissiveIntensity = (0.85 + glowBlend * 2.4 + focusBoost) * flicker;
-      pointLight.intensity = (1.5 + glowBlend * 11.5 + focusBoost * 1.2) * flicker;
-      pointLight.distance = 6.5 + glowBlend * 12.5;
-      haloMat.opacity = (0.16 + glowBlend * 0.24 + focusBoost * 0.1) * flicker;
-      halo.scale.setScalar(1.0 + glowBlend * 0.45 + Math.sin(elapsed * 3.0 + phaseOffset) * 0.05);
+      const focusBoost = isFocused && !lit ? 0.35 : 0;
+      coreMat.emissiveIntensity = (0.75 + glowBlend * 1.35 + focusBoost) * flicker;
+      pointLight.intensity = (1.5 + glowBlend * 13.0 + focusBoost * 1.2) * flicker;
+      pointLight.distance = 6.5 + glowBlend * 13.5;
+      haloMat.opacity = (0.14 + glowBlend * 0.24 + focusBoost * 0.08) * flicker;
+      halo.scale.setScalar(0.95 + glowBlend * 0.55 + Math.sin(elapsed * 3.0 + phaseOffset) * 0.05);
     },
     reset: () => {
       lit = false;

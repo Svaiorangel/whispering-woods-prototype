@@ -142,10 +142,10 @@ export class InteractionSystem {
 
     if (this.focused) {
       this.focusRing.visible = true;
-      this.focusRing.position.set(this.focused.x, this.focused.y + 0.06, this.focused.z);
-      const pulse = 1 + Math.sin(elapsed * 4.5) * 0.08;
+      this.focusRing.position.set(this.focused.x, this.focused.y + 0.08, this.focused.z);
+      const pulse = 1 + Math.sin(elapsed * 4.5) * 0.07;
       this.focusRing.scale.setScalar(pulse);
-      this.focusRing.rotation.z = elapsed * 0.5;
+      this.focusRing.rotation.y = elapsed * 0.6;
     } else {
       this.focusRing.visible = false;
     }

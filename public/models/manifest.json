@@ -23,7 +23,7 @@
       "type": "glb",
       "path": "./models/clay_tree_a.glb",
       "source": "meshy-existing-model",
-      "meshyTaskId": "01a20670-a029-70d5-9d08-37d05d0ad75c",
+      "meshyTaskId": "01a20666-f2fe-7722-8e04-beddd1897fd8",
       "targetHeight": 6.2,
       "pivot": "bottom_center",
       "fallbackShape": "cylinder",

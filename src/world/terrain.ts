@@ -175,13 +175,14 @@ function addInstancedFoliageDetails(parent: THREE.Group): void {
     return (seed - 1) / 2147483646;
   };
 
-  // 1. Clay grass tufts (flattened cone clusters)
-  const tuftCount = 150;
-  const tuftGeo = new THREE.ConeGeometry(0.16, 0.45, 5);
-  tuftGeo.translate(0, 0.22, 0);
+  // 1. Hand-sculpted rounded clay moss mounds & pebbles (blends seamlessly with clay trees)
+  const tuftCount = 130;
+  const tuftGeo = new THREE.DodecahedronGeometry(0.24, 0);
+  tuftGeo.scale(1.15, 0.55, 1.0);
+  tuftGeo.translate(0, 0.08, 0);
   const tuftMat = new THREE.MeshStandardMaterial({
-    color: '#2c4a35',
-    roughness: 0.9,
+    color: '#2e4e38',
+    roughness: 0.94,
     metalness: 0.02,
   });
   const tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, tuftCount);

@@ -55,8 +55,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at center, rgba(11, 18, 32, 0.42) 0%, rgba(7, 11, 20, 0.82) 100%);
-  backdrop-filter: blur(5px);
+  background: radial-gradient(circle at center, rgba(10, 16, 28, 0.52) 0%, rgba(6, 10, 18, 0.86) 100%);
   z-index: 20;
 }
 

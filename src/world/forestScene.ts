@@ -67,15 +67,15 @@ export function buildForestWorld(scene: THREE.Scene, models: ModelLibrary): Fore
   const moonLight = new THREE.DirectionalLight('#9ec5ff', 1.65);
   moonLight.position.set(-16, 26, 14);
   moonLight.castShadow = true;
-  moonLight.shadow.mapSize.set(2048, 2048);
+  moonLight.shadow.mapSize.set(1024, 1024);
   moonLight.shadow.camera.near = 2;
-  moonLight.shadow.camera.far = 70;
-  const shadowHalf = 26;
+  moonLight.shadow.camera.far = 65;
+  const shadowHalf = 24;
   moonLight.shadow.camera.left = -shadowHalf;
   moonLight.shadow.camera.right = shadowHalf;
   moonLight.shadow.camera.top = shadowHalf;
   moonLight.shadow.camera.bottom = -shadowHalf;
-  moonLight.shadow.bias = -0.0006;
+  moonLight.shadow.bias = -0.0008;
   scene.add(moonLight);
 
   // Subtle amber rim light from the south clearing entrance so spawn feels inviting
@@ -104,6 +104,16 @@ export function buildForestWorld(scene: THREE.Scene, models: ModelLibrary): Fore
     tree.position.set(tp.x, groundY - 0.14, tp.z);
     tree.rotation.y = tp.rotY;
     tree.scale.setScalar(tp.scale);
+
+    // Distant silhouette trees in outer fog don't need real-time directional shadow passes
+    if (Math.hypot(tp.x, tp.z) > 18.5) {
+      tree.traverse((node) => {
+        if (node instanceof THREE.Mesh) {
+          node.castShadow = false;
+        }
+      });
+    }
+
     scene.add(tree);
 
     swayingTrees.push({ obj: tree, phase: i * 1.17, baseRotZ: 0 });

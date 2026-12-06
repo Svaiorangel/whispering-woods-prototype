@@ -107,43 +107,45 @@ export function createForestPlatforms(): PlatformSystem {
     meshGroup.position.set(bp.x, baseY, bp.z);
 
     if (bp.style === 'stone') {
-      // Slightly beveled stacked clay rock slab + mossy cushion top
-      const bodyGeo = new THREE.BoxGeometry(bp.width, totalH - 0.08, bp.depth);
+      // Sculpted octagonal clay rock slab + thick rounded moss cushion top
+      const radiusTop = Math.min(bp.width, bp.depth) * 0.54;
+      const radiusBot = radiusTop * 1.12;
+      const bodyGeo = new THREE.CylinderGeometry(radiusTop, radiusBot, totalH - 0.1, 8);
+      bodyGeo.scale(bp.width / Math.min(bp.width, bp.depth), 1, bp.depth / Math.min(bp.width, bp.depth));
       const body = new THREE.Mesh(bodyGeo, stoneMat);
-      body.position.y = (totalH - 0.08) * 0.5;
+      body.position.y = (totalH - 0.1) * 0.5;
+      body.rotation.y = Math.PI / 8;
       body.castShadow = true;
       body.receiveShadow = true;
       meshGroup.add(body);
 
-      const capGeo = new THREE.BoxGeometry(bp.width * 0.94, 0.1, bp.depth * 0.94);
+      const capGeo = new THREE.CylinderGeometry(radiusTop * 0.92, radiusTop * 1.0, 0.14, 8);
+      capGeo.scale(bp.width / Math.min(bp.width, bp.depth), 1, bp.depth / Math.min(bp.width, bp.depth));
       const cap = new THREE.Mesh(capGeo, mossCapMat);
-      cap.position.y = totalH - 0.05;
+      cap.position.y = totalH - 0.07;
+      cap.rotation.y = Math.PI / 8;
       cap.castShadow = true;
       cap.receiveShadow = true;
       meshGroup.add(cap);
     } else {
-      // Sculpted clay fallen log bridge (flattened top surface matches collider cleanly)
-      const logGeo = new THREE.CylinderGeometry(
-        bp.width * 0.48,
-        bp.width * 0.52,
-        bp.depth,
-        10,
-      );
+      // Sculpted clay fallen log bridge with organic moss rings (zero overlapping geometry)
+      const logRadius = bp.width * 0.44;
+      const logGeo = new THREE.CylinderGeometry(logRadius * 0.94, logRadius * 1.04, bp.depth, 10);
       logGeo.rotateX(Math.PI / 2);
       const log = new THREE.Mesh(logGeo, logMat);
-      log.position.y = totalH - bp.width * 0.36;
-      log.scale.set(1, 0.72, 1);
+      log.scale.set(1.08, 0.72, 1);
+      log.position.y = totalH - logRadius * 0.72;
       log.castShadow = true;
       log.receiveShadow = true;
       meshGroup.add(log);
 
-      const plankCap = new THREE.Mesh(
-        new THREE.BoxGeometry(bp.width * 0.88, 0.12, bp.depth * 0.94),
-        mossCapMat,
-      );
-      plankCap.position.y = totalH - 0.06;
-      plankCap.receiveShadow = true;
-      meshGroup.add(plankCap);
+      const mossBandGeo = new THREE.CylinderGeometry(logRadius * 1.02, logRadius * 1.02, 0.48, 10);
+      mossBandGeo.rotateX(Math.PI / 2);
+      const mossBand = new THREE.Mesh(mossBandGeo, mossCapMat);
+      mossBand.scale.set(1.08, 0.74, 1);
+      mossBand.position.set(0, totalH - logRadius * 0.72, 0.4);
+      mossBand.receiveShadow = true;
+      meshGroup.add(mossBand);
     }
 
     group.add(meshGroup);

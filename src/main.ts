@@ -34,6 +34,8 @@ interface WhisperingWoodsDebugHandle {
   getInteractables: () => InteractableStatus[];
   getPerf: () => { avgFrameMs: number; drawCalls: number; triangles: number };
   teleportPlayerForTest: (x: number, y: number, z: number) => void;
+  setLoopPaused: (paused: boolean) => void;
+  captureWebGLDataUrl: () => string;
 }
 
 declare global {
@@ -57,7 +59,7 @@ async function bootstrap(): Promise<void> {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
 
@@ -83,10 +85,18 @@ async function bootstrap(): Promise<void> {
     completionDismissed: false,
   };
 
+  const focusCanvas = (): void => {
+    if (document.activeElement instanceof HTMLElement && document.activeElement !== canvas) {
+      document.activeElement.blur();
+    }
+    canvas.focus({ preventScroll: true });
+  };
+
   const hud = new HudController({
     onStart: () => {
       if (phase !== 'title') return;
       phase = 'playing';
+      focusCanvas();
       hud.showDialogue({
         speaker: 'Fısıltı Ormanı',
         text: 'Fener Bekçisi patikanın ilerisinde bekliyor. [WASD] ile yürü, [Space] ile zıpla, [E] ile etkileşime geç.',
@@ -96,6 +106,7 @@ async function bootstrap(): Promise<void> {
     onResume: () => {
       if (phase === 'paused') {
         phase = 'playing';
+        focusCanvas();
       }
     },
     onRestart: () => {
@@ -106,6 +117,7 @@ async function bootstrap(): Promise<void> {
       input.clearAll();
       hud.clearDialogue();
       phase = 'playing';
+      focusCanvas();
       hud.showDialogue({
         speaker: 'Fısıltı Ormanı',
         text: 'Sahne sıfırlandı. Üç Fısıltı Fenerini yeniden uyandır.',
@@ -281,6 +293,18 @@ async function bootstrap(): Promise<void> {
       player.body.vx = 0;
       player.body.vy = 0;
       player.body.vz = 0;
+    },
+    setLoopPaused: (paused: boolean) => {
+      if (paused) {
+        loop.stop();
+        renderer.render(scene, cameraRig.camera);
+      } else {
+        loop.start();
+      }
+    },
+    captureWebGLDataUrl: () => {
+      renderer.render(scene, cameraRig.camera);
+      return canvas.toDataURL('image/png');
     },
   };
 
