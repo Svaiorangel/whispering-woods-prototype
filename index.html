@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fısıltı Ormanı — Stop-Motion 3D Dikey Kesit</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="Fısıltı Ormanı 3D Sahnesi"></canvas>
+
+      <!-- Title / Start Overlay -->
+      <div id="title-overlay" class="overlay overlay-visible" role="dialog" aria-modal="true" aria-labelledby="game-title">
+        <div class="panel title-panel">
+          <div class="eyebrow">STOP-MOTION 3D DİKEY KESİT</div>
+          <h1 id="game-title">Fısıltı Ormanı</h1>
+          <p class="subtitle">
+            Karanlık kil ormanda kaybolmuş üç fısıltı fenerini uyandır. Fener Bekçisi’nin izini sür, yosunlu kayalardan atla ve ormanın sisini dağıt.
+          </p>
+
+          <div class="controls-grid" aria-label="Kontroller">
+            <div class="control-item"><kbd>W A S D</kbd><span>Hareket</span></div>
+            <div class="control-item"><kbd>Shift</kbd><span>Koş</span></div>
+            <div class="control-item"><kbd>Space</kbd><span>Zıpla</span></div>
+            <div class="control-item"><kbd>E</kbd><span>Etkileşim</span></div>
+            <div class="control-item"><kbd>Fare / Q-R</kbd><span>Kamera Döndür</span></div>
+            <div class="control-item"><kbd>Esc</kbd><span>Duraklat</span></div>
+          </div>
+
+          <label class="toggle-row" for="title-stopmotion-toggle">
+            <input type="checkbox" id="title-stopmotion-toggle" checked />
+            <span>Stop-Motion 12 FPS Karakter Animasyonu</span>
+          </label>
+
+          <div class="action-row">
+            <button id="btn-start" class="btn-primary" type="button" disabled>
+              Varlıklar Yükleniyor...
+            </button>
+          </div>
+          <div id="load-status" class="load-status" aria-live="polite">Orman hazırlanıyor (0%)</div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <div class="panel pause-panel">
+          <div class="eyebrow">DURAKLATILDI</div>
+          <h2 id="pause-title">Fısıltı Ormanı</h2>
+
+          <label class="toggle-row" for="pause-stopmotion-toggle">
+            <input type="checkbox" id="pause-stopmotion-toggle" checked />
+            <span>Stop-Motion 12 FPS Animasyon</span>
+          </label>
+
+          <label class="slider-row" for="camera-sensitivity">
+            <span>Kamera Hassasiyeti</span>
+            <input type="range" id="camera-sensitivity" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </label>
+
+          <div class="action-stack">
+            <button id="btn-resume" class="btn-primary" type="button">Devam Et</button>
+            <button id="btn-restart" class="btn-secondary" type="button">Sahneyi Yeniden Başlat</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gameplay HUD -->
+      <div id="hud" class="hud" hidden>
+        <div class="hud-top-left">
+          <div class="hud-card objective-card">
+            <div class="hud-label">GÖREV</div>
+            <div id="hud-objective" class="hud-objective">Fener Bekçisi ile konuş ve 3 feneri yak</div>
+            <div class="lantern-counter" aria-live="polite">
+              <span class="lantern-dot" data-slot="0"></span>
+              <span class="lantern-dot" data-slot="1"></span>
+              <span class="lantern-dot" data-slot="2"></span>
+              <span id="hud-lantern-count" class="lantern-count-text">0 / 3 Fener</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-pill" id="hud-mode-pill">12 FPS Stop-Motion</div>
+          <div class="hud-pill" id="hud-motion-pill">Bekliyor</div>
+          <div class="hud-pill hud-perf" id="hud-perf-pill" hidden>60 FPS · 16.6 ms</div>
+        </div>
+
+        <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" hidden>
+          <div id="hud-toast-speaker" class="toast-speaker"></div>
+          <div id="hud-toast-text" class="toast-text"></div>
+        </div>
+
+        <div id="hud-interact" class="hud-interact" hidden>
+          <kbd>E</kbd>
+          <span id="hud-interact-label">Etkileşime Geç</span>
+        </div>
+
+        <div id="hud-complete" class="hud-complete" hidden>
+          <div class="complete-badge">DİKEY KESİT TAMAMLANDI</div>
+          <div class="complete-title">Fısıltı Ormanı Aydınlandı</div>
+          <p class="complete-desc">Üç fısıltı feneri de yanıyor ve Atkılı Canavar artık korkmuyor. Ormanda serbestçe dolaşabilir veya yeniden başlayabilirsin.</p>
+          <div class="complete-actions">
+            <button id="btn-continue-explore" class="btn-primary" type="button">Keşfe Devam Et</button>
+            <button id="btn-complete-restart" class="btn-secondary" type="button">Yeniden Başlat</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom-bar">
+          <span><kbd>WASD</kbd> Yürü</span>
+          <span><kbd>Shift</kbd> Koş</span>
+          <span><kbd>Space</kbd> Zıpla</span>
+          <span><kbd>E</kbd> Etkileşim</span>
+          <span><kbd>Fare</kbd> Kamera</span>
+          <span><kbd>Esc</kbd> Menü</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "project": "whispering-woods-prototype",
+  "models": [
+    {
+      "id": "clay_boy",
+      "label": "Button-Eyed Clay Boy (Player)",
+      "type": "glb",
+      "path": "./models/clay_boy.glb",
+      "source": "google-drive-mixamo-rigged-meshy",
+      "meshyTaskId": "01a21646-d7d5-72ae-8d82-a71decce5f8f",
+      "targetHeight": 1.55,
+      "pivot": "bottom_center",
+      "animated": true,
+      "animations": ["Walking", "Running"],
+      "fallbackShape": "capsule",
+      "fallbackColor": "#c98b5b",
+      "notes": "Optimized from 34.2 MB / 289,920 tris to ~1.32 MB / 20k tris while preserving Mixamo skeleton and Walking/Running clips."
+    },
+    {
+      "id": "clay_tree_a",
+      "label": "Stop-Motion Kil Agac (Gnarled Bark)",
+      "type": "glb",
+      "path": "./models/clay_tree_a.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a20670-a029-70d5-9d08-37d05d0ad75c",
+      "targetHeight": 6.2,
+      "pivot": "bottom_center",
+      "fallbackShape": "cylinder",
+      "fallbackColor": "#2d4c3b"
+    },
+    {
+      "id": "clay_tree_b",
+      "label": "Stop-Motion Kil Agac (Tiered Canopy)",
+      "type": "glb",
+      "path": "./models/clay_tree_b.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a20667-334b-73f3-b924-40818e78c92b",
+      "targetHeight": 6.8,
+      "pivot": "bottom_center",
+      "fallbackShape": "cylinder",
+      "fallbackColor": "#274534"
+    },
+    {
+      "id": "clay_tree_c",
+      "label": "Stop-Motion Kil Agac (Twisted Trunk)",
+      "type": "glb",
+      "path": "./models/clay_tree_c.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a20667-2ec9-719a-8b70-b72222ef163f",
+      "targetHeight": 6.5,
+      "pivot": "bottom_center",
+      "fallbackShape": "cylinder",
+      "fallbackColor": "#243f31"
+    },
+    {
+      "id": "lantern_keeper",
+      "label": "Fener Bekcisi (Lantern in the Whispering Woods)",
+      "type": "glb",
+      "path": "./models/lantern_keeper.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a20569-1efc-77ff-9f40-4602b93ddd39",
+      "targetHeight": 1.85,
+      "pivot": "bottom_center",
+      "fallbackShape": "capsule",
+      "fallbackColor": "#51615c"
+    },
+    {
+      "id": "woodland_fox",
+      "label": "Orman Tilkisi (The Little Fox's Woodland Path)",
+      "type": "glb",
+      "path": "./models/woodland_fox.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a20623-3c16-75c7-b708-e8bb68d45e3a",
+      "targetHeight": 1.05,
+      "pivot": "bottom_center",
+      "fallbackShape": "box",
+      "fallbackColor": "#c96a35"
+    },
+    {
+      "id": "scarf_monster",
+      "label": "Atkili Canavar (Scarf Monster)",
+      "type": "glb",
+      "path": "./models/scarf_monster.glb",
+      "source": "meshy-existing-model",
+      "meshyTaskId": "01a21647-eb17-7746-9bfd-27d03a0fc01e",
+      "targetHeight": 2.05,
+      "pivot": "bottom_center",
+      "fallbackShape": "capsule",
+      "fallbackColor": "#4c8a47"
+    },
+    {
+      "id": "whispering_lantern_post",
+      "label": "Fisilti Feneri Diregi (Interactive Shrine)",
+      "type": "placeholder_primitive",
+      "targetHeight": 2.2,
+      "pivot": "bottom_center",
+      "fallbackShape": "cylinder",
+      "fallbackColor": "#59483b",
+      "notes": "Procedural clay-styled primitive placeholder marked in manifest (no standalone lantern post GLB in library)."
+    },
+    {
+      "id": "mossy_stepping_stone",
+      "label": "Yosunlu Kil Kaya Platformu",
+      "type": "placeholder_primitive",
+      "targetHeight": 0.9,
+      "pivot": "bottom_center",
+      "fallbackShape": "box",
+      "fallbackColor": "#4b524d",
+      "notes": "Procedural clay-styled jumpable stepping stones and ledges marked in manifest."
+    },
+    {
+      "id": "hollow_log_bridge",
+      "label": "Devrilmis Kil Kutuk Koprusu",
+      "type": "placeholder_primitive",
+      "targetHeight": 0.75,
+      "pivot": "bottom_center",
+      "fallbackShape": "cylinder",
+      "fallbackColor": "#5c4334",
+      "notes": "Procedural clay-styled fallen log platform marked in manifest."
+    }
+  ]
+}
