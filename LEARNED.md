@@ -30,3 +30,8 @@ Bu dosya proje geliştirme ve doğrulama sırasında karşılaşılan gerçek k�
 ## 6. Menüden Oynanışa Geçişte Klavye Odağı (Canvas Focus)
 - **Bulgu:** `Oyna` düğmesine tıklandıktan sonra odak düğmede kaldığında ilk `Escape` basışının duraklatma menüsünü açmaması gözlemlendi.
 - **Çözüm:** `#game-canvas` öğesine `tabindex="0"` eklendi ve `onStart`, `onResume`, `onRestart` akışlarında aktif düğme `blur()` edilip odak doğrudan kanvasa alındı.
+
+## 7. Uzak Önizleme Proxy'sinde Vite 6 `preview` 403 Host Engeli
+- **Bulgu:** `vite preview --host 127.0.0.1` uzak önizleme panelinden açıldığında yalnızca `127.0.0.1` dinlediği ve Vite 6'nın varsayılan `preview.allowedHosts` koruması proxy `Host` başlığına `HTTP 403 Forbidden` döndürdüğü için sayfa açılmadı.
+- **Çözüm:** `vite.config.ts` içine `server` ve `preview` için `host: '0.0.0.0'`, `allowedHosts: true`, `cors: true` eklendi ve önizleme sunucusu `0.0.0.0:4173` üzerinde yeniden başlatılarak proxy `Host` başlığıyla `HTTP 200 OK` doğrulandı.
+
